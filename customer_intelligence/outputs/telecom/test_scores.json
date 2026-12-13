@@ -1,0 +1,7 @@
+{
+ "n_test": 1409,
+ "positives": 374,
+ "accuracy": 0.801277501774308,
+ "reported_accuracy": 0.801277501774308,
+ "model": "HistGradientBoosting"
+}

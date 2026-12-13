@@ -1,0 +1,7 @@
+{
+ "n_test": 1829,
+ "positives": 264,
+ "accuracy": 0.782941498086386,
+ "reported_accuracy": 0.782941498086386,
+ "model": "Logistic Regression"
+}

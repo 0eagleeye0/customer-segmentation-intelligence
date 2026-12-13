@@ -1,0 +1,21 @@
+,Churn,Loyal
+customers,1869,5174
+gender,Female (50%),Male (51%)
+SeniorCitizen,0.0,0.0
+Partner,No (64%),Yes (53%)
+Dependents,No (83%),No (66%)
+tenure,10.0,38.0
+PhoneService,Yes (91%),Yes (90%)
+MultipleLines,Yes (45%),No (49%)
+InternetService,Fiber optic (69%),DSL (38%)
+OnlineSecurity,No (78%),No (39%)
+OnlineBackup,No (66%),Yes (37%)
+DeviceProtection,No (65%),No (36%)
+TechSupport,No (77%),No (39%)
+StreamingTV,No (50%),Yes (37%)
+StreamingMovies,No (50%),Yes (37%)
+Contract,Month-to-month (89%),Month-to-month (43%)
+PaperlessBilling,Yes (75%),Yes (54%)
+PaymentMethod,Electronic check (57%),Mailed check (25%)
+MonthlyCharges,79.65,64.43
+TotalCharges,703.55,1683.6

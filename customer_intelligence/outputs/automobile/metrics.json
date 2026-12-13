@@ -1,0 +1,14 @@
+{
+ "rows": 8068,
+ "best_model": "CatBoost",
+ "cv_accuracy": 0.5376518413104439,
+ "cv_std": 0.011555453887044495,
+ "test_n": 1614,
+ "accuracy": 0.5526641883519207,
+ "f1_macro": 0.5394501915837502,
+ "log_loss": 1.022973808626158,
+ "roc_auc": null,
+ "threshold": null,
+ "accuracy_at_0.5": 0.5526641883519207,
+ "baseline": 0.2812887236679058
+}

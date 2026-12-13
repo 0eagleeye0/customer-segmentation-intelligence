@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Customer DNA · Customer Segmentation Intelligence{% endblock %}
+{% block content %}
+<section class="hero left">
+  <span class="pill">Customer DNA</span>
+  <h1>Your customer history</h1>
+  <p>Every customer you run through one of the six models is saved here with the predicted segment, the probabilities, a suggested strategy and a DNA profile. Come back any time to compare customers or run one again.</p>
+</section>
+
+<script type="application/json" id="h-models-data">{{ hist_models|tojson }}</script>
+<div id="hist-root">
+  <div class="tiles h-tiles" id="h-tiles"></div>
+
+  <h2 class="sec">The six models</h2>
+  <div class="h-models" id="h-models"></div>
+
+  <h2 class="sec">All saved customers</h2>
+  <div class="h-bar">
+    <div class="h-filter" id="h-filter"></div>
+    <div class="h-actions">
+      <button class="btn small ghost" id="h-export" type="button">Export CSV</button>
+      <button class="btn small ghost danger" id="h-clear" type="button">Clear history</button>
+    </div>
+  </div>
+  <div id="h-list" class="h-list"></div>
+  <div id="h-empty" class="card block h-empty" hidden>
+    <h3>No customers saved yet</h3>
+    <p>Open a model, enter a customer and press Predict. The result is saved here automatically.</p>
+    <a class="go" href="{{ url_for('index') }}">Go to the models →</a>
+  </div>
+  <p class="fine h-note" id="h-note">Your history is stored in this browser only (local storage). Nothing is sent to a server, and it disappears if you clear the site data of your browser. The DNA profile compares each customer with all customers in this project's data: a trait is distinctive when fewer than 10% of customers share it, or when it lies in the lowest or highest 10% of values.</p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+<script src="{{ url_for('static', filename='js/history-page.js') }}"></script>{% endblock %}

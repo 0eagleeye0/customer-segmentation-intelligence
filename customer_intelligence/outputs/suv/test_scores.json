@@ -1,0 +1,7 @@
+{
+ "n_test": 80,
+ "positives": 29,
+ "accuracy": 0.8625,
+ "reported_accuracy": 0.8625,
+ "model": "Neural Net"
+}

@@ -1,0 +1,55 @@
+<section class="card profit" id="profit">
+  <div class="profit-head">
+    <h2>Profit calculator</h2>
+    <p class="sub">How many customers is it worth contacting? Customers are ranked by the model's score for “{{ profit.labels.positive }}”, and you decide how far down the list to go.</p>
+  </div>
+  {% if profit.available %}
+  <script type="application/json" id="profit-data">{{ profit|tojson }}</script>
+  <div class="profit-grid" id="pf-box">
+    <div class="pf-inputs">
+      <h3>Your numbers</h3>
+      <label class="fld"><span>{{ profit.labels.cost }}</span>
+        <input id="pf-cost" type="number" min="0" step="any" value="5"><em class="note">{{ profit.labels.cost_hint }}</em></label>
+      <label class="fld"><span>{{ profit.labels.gain }}</span>
+        <input id="pf-gain" type="number" min="0" step="any" value="100"></label>
+      <label class="fld"><span>{{ profit.labels.rate }} <small>(optional)</small></span>
+        <input id="pf-rate" type="number" min="0" max="100" step="any" value="100"></label>
+      <label class="fld"><span>Size of your customer list <small>(optional)</small></span>
+        <input id="pf-list" type="number" min="1" step="1" value="10000"></label>
+      <p class="note">The values above are examples. Replace them with your own.</p>
+      <div id="pf-error" class="alert" hidden>Please enter numbers of 0 or more (the chance must be between 0 and 100, the list size at least 1).</div>
+
+      <h3>Share of customers to contact: <b id="pf-share-val">20%</b></h3>
+      <input id="pf-share" class="range" type="range" min="0" max="100" step="1" value="20" aria-label="Share of customers to contact">
+      <button type="button" class="link left" id="pf-best-btn">Jump to the best share</button>
+      <p class="hint" id="pf-cutoff"></p>
+    </div>
+
+    <div class="pf-results" id="pf-out">
+      <div id="pf-verdict" class="verdict"></div>
+      <div class="tiles pf-tiles">
+        <div class="tile"><small>Customers contacted</small><b id="pf-contacted">–</b></div>
+        <div class="tile"><small id="pf-found-label">Target customers found</small><b id="pf-found">–</b><span class="sm" id="pf-found-of"></span></div>
+        <div class="tile"><small>Total cost</small><b id="pf-total-cost">–</b></div>
+        <div class="tile"><small>Gain from successes</small><b id="pf-gross">–</b></div>
+        <div class="tile hi"><small>Net profit</small><b id="pf-net">–</b><span class="sm" id="pf-diff"></span></div>
+        <div class="tile"><small>Net profit if you contact everyone</small><b id="pf-all">–</b></div>
+      </div>
+      <div id="pf-chart" class="pf-chart"></div>
+    </div>
+  </div>
+
+  <div class="pf-notes">
+    {% if profit.noisy %}
+    <div class="alert warn"><b>Noisy curve.</b> This estimate rests on only {{ profit.n_test }} unseen test customers ({{ profit.positives }} of them “{{ profit.labels.positive }}”), so the curve and the best share can move a lot. Treat it as an illustration of the method.</div>
+    {% endif %}
+    <ul>
+      <li>The cost and profit values are typed in by you. They are <b>not</b> in our data.</li>
+      <li>The ranking is estimated on {{ "{:,}".format(profit.n_test) }} unseen test customers ({{ "{:.1f}".format(profit.pos_rate * 100) }}% are “{{ profit.labels.positive }}”) and scaled to your list size. The saved model used on the prediction form was trained on all customers, so it is not used for this estimate.</li>
+      <li>This is an estimate, not a guarantee. Real results depend on your campaign and on how similar your customers are to the data.</li>
+    </ul>
+  </div>
+  {% else %}
+  <div class="alert warn">The test scores for this calculator have not been generated yet. Run <code>python make_test_scores.py</code> once in the project folder (<code>run.bat</code> does it automatically), then reload this page.</div>
+  {% endif %}
+</section>

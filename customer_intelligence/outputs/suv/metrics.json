@@ -1,0 +1,14 @@
+{
+ "rows": 400,
+ "best_model": "Neural Net",
+ "cv_accuracy": 0.9119151404151404,
+ "cv_std": 0.030434742664680804,
+ "test_n": 80,
+ "accuracy": 0.8625,
+ "f1_macro": 0.8501107136773973,
+ "log_loss": 0.3463037540227346,
+ "roc_auc": 0.922920892494929,
+ "threshold": null,
+ "accuracy_at_0.5": 0.8625,
+ "baseline": 0.6375
+}

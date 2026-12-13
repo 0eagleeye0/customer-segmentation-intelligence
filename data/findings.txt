@@ -1,0 +1,37 @@
+== automobile ==
+- Best recognised segment: D (F1 70). Hardest: B (F1 42).
+- Top-1 accuracy 55%, top-2 accuracy 81%. On the 25% most confident customers the model is right 81% of the time.
+- The most confused pair: real segment B customers receive on average 28% probability for segment C.
+- New customers are assigned mostly to segment D (30%); 26% of them are predicted with more than 60% probability.
+
+== suv ==
+- Age: Buys SUV rate is highest in '48-60' (89%) and lowest in '18-27' (3%); overall 36%.
+- EstimatedSalary: Buys SUV rate is highest in '104k-150k' (84%) and lowest in '52k-70k' (6%); overall 36%.
+- ROC-AUC on unseen customers: 0.92. Contacting the top 20% of customers by score reaches 48% of the Buys SUV customers (random contact would reach 20%).
+- Only 80 customers are in the test part, so every number here can move by several points.
+
+== auto_insurance ==
+- Renew Offer Type: Responds rate is highest in 'Offer2' (23%) and lowest in 'Offer4' (0%); overall 14%.
+- Location Code: Responds rate is highest in 'Suburban' (17%) and lowest in 'Urban' (9%); overall 14%.
+- ROC-AUC on unseen customers: 0.74. Contacting the top 20% of customers by score reaches 40% of the Responds customers (random contact would reach 20%).
+- At the decision threshold the model finds 37% of the Responds customers; 30% of the customers it flags really are Responds.
+
+== vehicle_insurance ==
+- Previously_Insured: Interested rate is highest in 'No' (23%) and lowest in 'Yes' (0%); overall 12%.
+- Vehicle_Damage: Interested rate is highest in 'Yes' (24%) and lowest in 'No' (1%); overall 12%.
+- ROC-AUC on unseen customers: 0.86. Contacting the top 20% of customers by score reaches 58% of the Interested customers (random contact would reach 20%).
+- At the decision threshold the model finds 73% of the Interested customers; 33% of the customers it flags really are Interested.
+
+== wholesale ==
+- Biggest difference between the channels: Grocery (17 points more for Retail); Fresh is 26 points higher for Horeca.
+- ROC-AUC 0.94 on only 88 test customers, so treat it as an estimate.
+
+== telecom ==
+- tenure: Churn rate is highest in '0-4' (55%) and lowest in '64-72' (6%); overall 27%.
+- Contract: Churn rate is highest in 'Month-to-month' (43%) and lowest in 'Two year' (3%); overall 27%.
+- ROC-AUC on unseen customers: 0.85. Contacting the top 20% of customers by score reaches 50% of the Churn customers (random contact would reach 20%).
+- At the decision threshold the model finds 52% of the Churn customers; 66% of the customers it flags really are Churn.
+
+== summary ==
+- The unsupervised model (mall customers) finds 6 groups with silhouette 0.43.
+

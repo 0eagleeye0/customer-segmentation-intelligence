@@ -1,0 +1,16 @@
+{% macro field(f) %}
+<label class="fld" data-name="{{ f.name }}">
+  <span>{{ f.label }}</span>
+  {% if f.kind == 'select' %}
+  <select name="{{ f.name }}">
+    {% if f.missing > 0 %}<option value="">Unknown</option>{% endif %}
+    {% for c in f.choices %}<option value="{{ loop.index0 }}" {{ 'selected' if c == f.default else '' }}>{{ c|lab }}</option>{% endfor %}
+  </select>
+  {% else %}
+  <input name="{{ f.name }}" type="number" inputmode="decimal" step="{{ f.step }}" min="{{ 0 if f.min >= 0 else '' }}"
+         value="{{ '' if f.auto else f.default }}" placeholder="{{ 'Auto' if f.auto else (f.min|lab ~ ' – ' ~ f.max|lab) }}">
+  {% endif %}
+  {% if f.auto %}<em class="note">Left blank = tenure × monthly charges</em>{% endif %}
+  <em class="ferr"></em>
+</label>
+{% endmacro %}

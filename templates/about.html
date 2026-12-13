@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}About · Customer Segmentation Intelligence{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>About this project</h1>
+  <p>Challenge 17 · Customer Segmentation Intelligence: a working system that learns from historical customers and places new customers into the most suitable segment, with the evidence to back it up.</p>
+</section>
+
+<div class="about">
+  <section class="card block">
+    <h2>What this site does</h2>
+    <p>A company that enters a new market has data about many new customers, but does not know which customer group each one belongs to. Each group needs a different business strategy, so guessing is expensive.</p>
+    <p>This site lets you test that idea with six trained machine-learning models. You pick a model, type in the details of one customer, and the model returns three things: the <b>predicted segment</b>, the <b>probability of every segment</b>, and the <b>traits that pushed the decision</b>. Accuracy alone is not enough for a business, so the site is built around explaining the result.</p>
+  </section>
+
+  <section class="card block">
+    <h2>How to use it</h2>
+    <ol class="steps">
+      <li><b>Pick a model</b> on the Home page. Each of the six boxes is one model.</li>
+      <li><b>Fill in the New customer form.</b> The six most important fields come first; "More details" holds the rest and is pre-filled with typical values.</li>
+      <li><b>Press Predict segment.</b> A second panel opens next to the form with the charts for that customer.</li>
+      <li><b>Open the "Model performance" tab</b> to see how well the model works on customers it has never seen.</li>
+      <li><b>Ask the assistant</b> (round button, bottom right) if something is unclear. It can also explain the prediction you are looking at.</li>
+    </ol>
+  </section>
+
+  <section class="card block">
+    <h2>What you see after a prediction</h2>
+    <div class="defs">
+      <div><h3>Predicted segment</h3><p>The group the model considers most likely for this customer.</p></div>
+      <div><h3>Probability of each segment</h3><p>How sure the model is. Close probabilities mean a borderline customer. Some models use a tuned decision threshold, shown as a dashed line.</p></div>
+      <div><h3>Why this prediction</h3><p>For each trait, how much the probability changes compared with a typical customer. Green pushes toward the result, red pushes away. It is an estimate of influence, not a proof of cause.</p></div>
+      <div><h3>Comparison with each segment</h3><p>Your customer's values next to the typical (median) value of every segment, plus a table of each segment's usual profile.</p></div>
+      <div><h3>Recommended strategy</h3><p>A suggested way to treat customers of the predicted segment (offer, channel, tone). It is written from the segment profiles, so it is a starting point to check with your business team, not a model output. Borderline customers get a note.</p></div>
+      <div><h3>Range warning</h3><p>If a value lies outside the range the model was trained on, the site warns you because the result is less reliable there.</p></div>
+    </div>
+  </section>
+
+  <section class="card block">
+    <h2>Customer DNA: your customer history</h2>
+    <p>Every time you press <b>Predict segment</b> on any of the six models, the customer is saved automatically. The <b>Customer DNA</b> tab (next to Home and About) shows everything you have saved, so you can compare customers across models and come back later.</p>
+    <ul>
+      <li><b>Overview:</b> how many customers you saved, how many of the six models you used, and the last prediction.</li>
+      <li><b>One card per model:</b> the number of customers, the last predicted segment and a count of each segment.</li>
+      <li><b>One card per customer:</b> the model, the time, the predicted segment, the probability of every segment, the suggested strategy, and the customer's details with the main reasons.</li>
+      <li><b>DNA profile:</b> each customer gets a DNA code and a label (Typical, Somewhat distinctive or Highly distinctive) based on how common each trait is among all customers in the data. A trait counts as distinctive when fewer than 10% of customers share it, or when it lies in the lowest or highest 10% of values. The percentages describe this project's data, not the whole market.</li>
+      <li><b>Run again, Delete, filter by model, Export CSV and Clear history</b> are available on the page.</li>
+    </ul>
+    <p class="muted">The history is stored in your own browser (local storage). Nothing is sent to a server, so it stays on your computer and disappears if you clear the site data of your browser.</p>
+  </section>
+
+  <section class="card block">
+    <h2>Profit calculator</h2>
+    <p>The four yes/no models (SUV, Auto Insurance, Vehicle Insurance and Telecom) have a Profit calculator under the form. You enter what it costs to contact one customer and what one success is worth; a slider then sets how much of your list to contact, starting with the customers the model scores highest.</p>
+    <ul>
+      <li>It shows the customers contacted, target customers found, total cost, net profit and the result of contacting everyone, and it marks the best share on the chart.</li>
+      <li>The curve comes from customers the model has never seen (the test part of the data), not from the saved model that was trained on everyone.</li>
+      <li>The cost and profit values are yours. They are not in the data, and the result is an estimate, not a guarantee. With very few test customers (SUV has 80) the curve is noisy and the page says so.</li>
+    </ul>
+  </section>
+
+  <h2 class="sec">The six models</h2>
+  <div class="model-grid">
+    {% for m in items %}
+    <section class="card block mdl">
+      <div class="mdl-head"><span class="num">{{ m.n }}</span><div><h3>{{ m.title }}</h3><small>{{ m.task }}</small></div></div>
+      <p><b>What it does.</b> {{ m.what }}</p>
+      <p><b>Data.</b> {{ m.data }} <span class="muted">({{ m.rows }} customers, best model: {{ m.best }}.)</span></p>
+      <p><b>Good to know.</b> {{ m.note }}</p>
+      <div class="inputs"><small>Inputs, most important first</small>
+        <div>{% for i in m.inputs %}<span class="chip">{{ i }}</span>{% endfor %}</div>
+      </div>
+      <a class="go" href="{{ url_for('model_page', name=m.key) }}">Try this model →</a>
+    </section>
+    {% endfor %}
+  </div>
+
+  <section class="card block">
+    <h2>How the models were built and checked</h2>
+    <ul>
+      <li><b>Several algorithms per dataset.</b> Logistic Regression, KNN, SVM, Neural Network, Random Forest, Extra Trees, HistGradientBoosting, LightGBM, XGBoost and CatBoost were compared, and the best one was kept for each dataset.</li>
+      <li><b>Honest testing.</b> The data is split into a training part and a test part. Results on the Model performance tab come from customers the model never saw, and cross-validation was used when choosing the winner.</li>
+      <li><b>Metrics.</b> Accuracy, precision, recall and F1, plus ROC-AUC for the yes/no models, together with a comparison against simply guessing the biggest group.</li>
+      <li><b>Interpretation.</b> Feature importance, segment profiles and the per-customer explanation turn predictions into something a business can act on.</li>
+    </ul>
+  </section>
+
+  <section class="card block">
+    <h2>Good to know</h2>
+    <ul>
+      <li>Customer segments overlap in real life, so some models are only moderately accurate. In those cases the probabilities are more useful than the single label.</li>
+      <li>Small datasets (SUV, Wholesale) give uncertain results. Treat the output as guidance, not a final decision.</li>
+      <li>The values you type are used only to compute the prediction. The server does not store them; your history stays in your own browser.</li>
+    </ul>
+  </section>
+</div>
+{% endblock %}

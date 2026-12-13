@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Find out which customer segment a new customer belongs to, and why</h1>
+  <p>Choose one of six trained machine-learning models, enter a customer's details, and get the predicted segment, the probability of each segment, and the traits behind the decision.</p>
+</section>
+<section class="grid-cards">
+  {% for c in cards %}
+  <a class="card model-card" href="{{ url_for('model_page', name=c.key) }}">
+    <div class="mc-top"><span class="num">{{ c.n }}</span></div>
+    <h2>{{ c.title }}</h2>
+    <p>{{ c.blurb }}</p>
+    <div class="mc-meta"><span class="chip">{{ c.task }}</span></div>
+    <div class="mc-stats">
+      <div><small>Best model</small><b>{{ c.best }}</b></div>
+      <div><small>Training customers</small><b>{{ c.rows }}</b></div>
+      <div><small>Input fields</small><b>{{ c.inputs }}</b></div>
+    </div>
+    <span class="go">Open model →</span>
+  </a>
+  {% endfor %}
+</section>
+{% endblock %}

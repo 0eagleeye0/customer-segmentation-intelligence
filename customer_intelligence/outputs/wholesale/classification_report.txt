@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+      Horeca      0.951     0.967     0.959        60
+      Retail      0.926     0.893     0.909        28
+
+    accuracy                          0.943        88
+   macro avg      0.938     0.930     0.934        88
+weighted avg      0.943     0.943     0.943        88

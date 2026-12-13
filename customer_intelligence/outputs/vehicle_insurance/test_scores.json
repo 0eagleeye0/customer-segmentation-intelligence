@@ -1,0 +1,7 @@
+{
+ "n_test": 76221,
+ "positives": 9342,
+ "accuracy": 0.7865811259364217,
+ "reported_accuracy": 0.7871846341559413,
+ "model": "CatBoost"
+}

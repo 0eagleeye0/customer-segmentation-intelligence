@@ -1,0 +1,14 @@
+{
+ "rows": 7043,
+ "best_model": "HistGradientBoosting",
+ "cv_accuracy": 0.806533953453186,
+ "cv_std": 0.00943186136018216,
+ "test_n": 1409,
+ "accuracy": 0.801277501774308,
+ "f1_macro": 0.7247340277080054,
+ "log_loss": 0.4149118169474082,
+ "roc_auc": 0.8460564726549382,
+ "threshold": null,
+ "accuracy_at_0.5": 0.801277501774308,
+ "baseline": 0.7345635202271115
+}

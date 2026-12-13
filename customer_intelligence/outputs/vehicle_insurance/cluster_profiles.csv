@@ -1,0 +1,12 @@
+,0,1
+customers,2307,2693
+Gender,Female (57%),Male (61%)
+Age,24.0,48.0
+Driving_License,1.0,1.0
+Region_Code,28.0,28.0
+Previously_Insured,1.0,0.0
+Vehicle_Age,< 1 Year (95%),1-2 Year (91%)
+Vehicle_Damage,No (73%),Yes (70%)
+Annual_Premium,30215.0,33014.0
+Policy_Sales_Channel,152.0,122.0
+Vintage,156.0,155.0

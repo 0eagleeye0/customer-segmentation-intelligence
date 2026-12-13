@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% from "_fields.html" import field %}
+{% block title %}{{ m.title }} · Customer Segmentation Intelligence{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('index') }}">← All models</a>
+<section class="hero left">
+  <span class="pill">Model {{ m.n }} · {{ m.tag }}</span>
+  <h1>{{ m.title }}</h1>
+  <p>{{ m.blurb }}</p>
+</section>
+
+<div id="workspace" class="workspace" data-state="form">
+  <!-- BOX 1: new customer -->
+  <section class="card box1">
+    <h2>New customer</h2>
+    <p class="sub">Enter customer details to see a segment prediction</p>
+    <form id="cust-form" data-url="{{ url_for('api_predict', name=m.key) }}" data-model="{{ m.key }}" data-title="{{ m.title }}" novalidate>
+      <div class="fields">
+        {% for f in spec.fields if f.main %}{{ field(f) }}{% endfor %}
+      </div>
+      {% if spec.fields|rejectattr('main')|list %}
+      <details class="more">
+        <summary>More details <small>(optional – filled with typical values)</small></summary>
+        <div class="fields">{% for f in spec.fields if not f.main %}{{ field(f) }}{% endfor %}</div>
+      </details>
+      {% endif %}
+      <div id="form-error" class="alert" hidden></div>
+      <button class="btn big" id="go" type="submit">Predict segment</button>
+      <button class="link" type="reset">Reset to typical values</button>
+    </form>
+  </section>
+
+  <!-- BOX 2: charts, opens after the prediction -->
+  <section class="card box2" id="box2" hidden>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="cust" role="tab">This customer</button>
+      <button class="tab" data-tab="perf" role="tab">Model performance</button>
+    </div>
+
+    <div class="tabpane" id="pane-cust">
+      <p class="saved" id="r-saved" hidden><span id="r-saved-text"></span> <a href="{{ url_for('dna_home') }}">Open Customer DNA history →</a></p>
+      <div class="result-head">
+        <div><small>Predicted segment</small><div class="badge" id="r-pred">–</div></div>
+        <p id="r-reading"></p>
+      </div>
+      <div id="r-warn"></div>
+      <div id="strategy" class="strategy" hidden>
+        <small>Recommended strategy</small>
+        <h3 id="st-title"></h3>
+        <p id="st-summary"></p>
+        <ul id="st-actions"></ul>
+        <div id="st-note" class="alert warn" hidden></div>
+        <p class="hint" id="st-drivers"></p>
+        <p class="hint" id="st-evidence"></p>
+        <p class="fine">A suggested starting point written from the segment profiles, not an output of the model. Check it with your business team.</p>
+      </div>
+      <h3>Probability of each segment</h3>
+      <img id="ch-probs" class="chart" alt="Probability of each segment">
+      <h3>Why this prediction</h3>
+      <p class="hint"><span class="g">Green</span> traits push the result toward the predicted segment, <span class="r">red</span> traits push away from it (compared with a typical customer).</p>
+      <img id="ch-factors" class="chart" alt="Traits that influenced the prediction">
+      <div id="cmp-wrap">
+        <h3>How this customer compares with each segment</h3>
+        <p class="hint">Dots show the typical (median) value of each segment; the orange line is your customer.</p>
+        <img id="ch-compare" class="chart" alt="Customer versus segment medians">
+      </div>
+      <h3>Typical profile of each segment</h3>
+      <div class="table-wrap"><table id="r-table" class="tbl"></table></div>
+    </div>
+
+    <div class="tabpane" id="pane-perf" hidden>
+      <div class="tiles">
+        {% for k, v in tiles %}<div class="tile"><small>{{ k }}</small><b>{{ v }}</b></div>{% endfor %}
+      </div>
+      {% if findings %}<h3>Key findings</h3><ul class="finds">{% for t in findings %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+      <h3>Charts from the trained model</h3>
+      <div class="gallery">
+        {% for g in gallery %}
+        <figure><img src="{{ url_for('static', filename=g.file) }}" alt="{{ g.caption }}" loading="lazy"><figcaption>{{ g.caption }}</figcaption></figure>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</div>
+{% if profit %}{% include "profit.html" %}{% endif %}
+{% endblock %}
+
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+<script src="{{ url_for('static', filename='js/model.js') }}"></script>
+{% if profit %}<script src="{{ url_for('static', filename='js/profit.js') }}"></script>{% endif %}{% endblock %}

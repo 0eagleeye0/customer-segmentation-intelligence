@@ -1,0 +1,11 @@
+,A,B,C,D
+customers,1972,1858,1970,2268
+Gender,Male (54%),Male (54%),Male (53%),Male (58%)
+Ever_Married,Yes (59%),Yes (74%),Yes (80%),No (73%)
+Age,41.0,46.0,49.0,29.0
+Graduated,Yes (63%),Yes (72%),Yes (82%),No (64%)
+Profession,Artist (29%),Artist (41%),Artist (55%),Healthcare (44%)
+Work_Experience,1.0,1.0,1.0,1.0
+Spending_Score,Low (69%),Low (48%),Average (46%),Low (87%)
+Family_Size,2.0,2.0,3.0,3.0
+Var_1,Cat_6 (62%),Cat_6 (67%),Cat_6 (77%),Cat_6 (58%)

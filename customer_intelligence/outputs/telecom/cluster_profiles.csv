@@ -1,0 +1,21 @@
+,0,1
+customers,5517,1526
+gender,Male (50%),Male (51%)
+SeniorCitizen,0.0,0.0
+Partner,No (52%),No (52%)
+Dependents,No (73%),No (58%)
+tenure,30.0,25.0
+PhoneService,Yes (88%),Yes (100%)
+MultipleLines,Yes (48%),No (78%)
+InternetService,Fiber optic (56%),No (100%)
+OnlineSecurity,No (63%),No internet service (100%)
+OnlineBackup,No (56%),No internet service (100%)
+DeviceProtection,No (56%),No internet service (100%)
+TechSupport,No (63%),No internet service (100%)
+StreamingTV,No (51%),No internet service (100%)
+StreamingMovies,No (50%),No internet service (100%)
+Contract,Month-to-month (61%),Two year (42%)
+PaperlessBilling,Yes (68%),No (71%)
+PaymentMethod,Electronic check (41%),Mailed check (49%)
+MonthlyCharges,79.45,20.15
+TotalCharges,2139.15,523.67
